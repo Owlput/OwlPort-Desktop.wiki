@@ -89,3 +89,31 @@ There are two different status:
  - Private: the gateway can't assign a public network address because itself is also on a network not publicly reachable, or the gateway is not found or doesn't support UPnP. Click the tab for more information.  
 
 There are some limitation in upstream UPnP support. It will report gateway not found when there are multiple gateways present.
+
+## `Conns`
+
+Here you can make connection to other peers, listen on different IP addresses, list connected peers and browse relays.
+
+### `Dial`
+
+You can dial a peer using multiaddr, specs of multiaddr format can be found [here](https://github.com/libp2p/specs/blob/master/addressing/README.md).   
+For example:
+ - You want to dial a peer on IP 192.168.1.100 port 11111 using UDP transport without knowing the peer ID, you can dial `/ip4/192.168.1.100/udp/11111`
+ - You want to dial a peer on IP 10.0.21.3 port 8348 using TCP transport without knowing the peer ID, you can dial `/ip4/10.0.21.3/tcp/8348`
+ - You want to dial a peer on IP 10.0.21.3 port 8348 using TCP transport with peer ID, you can dial `/ip4/10.0.21.3/tcp/8348/p2p/peer-id-of-the-peer-here`
+  - You want to dial a relayed peer through relay on IP 10.0.21.3 port 8348 using TCP transport, you can dial `/ip4/10.0.21.3/tcp/8348/p2p/peer-id-of-the-relay/p2p-circuit/p2p/peer-id-of-target-peer`  
+
+The "events" below shows all connection activities, including successes, failures and disconnects.
+
+### `Listen`
+You can listen on an IP address and port with multiaddr.  
+For example:
+ - You want to listen on IP 192.168.1.100 port 11111 using UDP, you can listen on `/ip4/192.168.1.100/udp/11111`
+ - You want to listen on IP 10.0.21.3 with a randomly picked port using TCP, you can listen on `/ip4/10.0.21.3/tcp/0`
+ - You want to listen on all IP addresses with a randomly picked port using TCP, you can listen on `/ip4/0.0.0.0/tcp/0`
+
+Active listeners will be listed below in "Active Listeners" section. The list is refreshed after a listen command is issued, and at an interval of 5 seconds. You can also manually refresh the list by clicking the refresh button.  
+The list includes listeners on relays.
+
+
+
