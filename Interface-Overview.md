@@ -94,7 +94,7 @@ There are some limitation in upstream UPnP support. It will report gateway not f
 
 Here you can make connection to other peers, listen on different IP addresses, list connected peers and browse relays.
 
-### `Dial`
+### `Dial` tab
 
 You can dial a peer using multiaddr, specs of multiaddr format can be found [here](https://github.com/libp2p/specs/blob/master/addressing/README.md).   
 For example:
@@ -116,4 +116,35 @@ Active listeners will be listed below in "Active Listeners" section. The list is
 The list includes listeners on relays.
 
 
+### `Connected` tab
+You can see all peers local peer has connections to, check its protocol stack and all supported protocols.  
+By double-clicking the peer ID, you can copy it.  
+Clicking on the blank area of an entry, you can expand the entry to see its protocol stack and all supported protocols. If it's blank, it means the peer doesn't support `idnetify`.
+You will typically see two different protocol stacks:
+ - `ipfs/0.1.0` is for IPFS nodes
+ - `/owlnest/0.0.1` is for OwlNest nodes.
 
+You can also disconnect from that peer by clicking "Disconnect".  
+
+### `Relays` tab
+Relays are one of the most important features of `libp2p` and OwlNest. This allows you to connect to peers who are behind NAT or even a complete separate physical network as long as there is a peer in between.   
+All traffic through the relay is strongly encrypted, only the sender and receiver can decrypt the data(E2E encncryption).  
+The list is ordered by RTT(Round-Trip Time) of all connected relays. You can expand the entries by clicking the blank area, or copy the peer ID by double clicking its peer ID.  
+You can see all addresses you can listen on on that relay after expanding the entry. Click the "Listen" button to listen on the peer.  
+You can also see if any peer is advertised on the relay, as long as it supports `/owlnest/advertise` protocol. If it doesn't, this section will not show up. By clicking "Advertise Self", other peers can see your peer ID being advertised on the relay through `/owlnest/advertise` protocol. You can also "Remove Advertise". Please note that the result is not immediate, you may need to wait for a few seconds for it to take effect. You may also need to refresh the list to see the result.
+
+# `Apps`
+This tab shows some protocols you can interact with. We will continue to add more interesting protocols for our users.
+
+## `Messaging` tab
+Messaging protocol(`/owlnest/messaging`) can be used to send short text messages between peers, similar to IM chats.  
+By expanding the entry, you can see a list of all peers that supports this protocol. By double-clicking the peer ID, a new window will show up and you can start a chat with that peer. However there will be no notification for the peer receiving the messages. Your chat history is saved in memory and will be cleared after restarting the program. OwlPort-Desktop currently has no data persistency layer or databases and we will add this feature in the future.
+
+## `File Transfer` tab
+File transfer protocol(`/owlnest/blob`) can be used to move large amounts of binary data effeciently.  
+By dragging the file on top of the newly created window, its path is read and you can put in the peer ID you want to send to, the click "Send" to send your file. The other peer need to accept the file to start the actual transfer.  
+The file is saved in your "Download" directory for Windows users. This will be made configurable in the future, as we find a proper UI layout.  
+You can terminate the transfer at any stage. For the sender, clicking `Cancel` will stop sending bytes of the file immediately; for the receiver, clicking `Cancel` will stop new bytes being written into the file immediately. Once either end canceled the transfer, the other end is informed and the transfer is completely terminated.
+
+# `Settings`
+This tab is currently empty, as we're still in an early stage of development. You can contribute to this repository to speed it up! Or by simply yell that you want a new feature to get the project going!
